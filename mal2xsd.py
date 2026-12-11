@@ -44,7 +44,7 @@ def xml_to_xsd(xml_string, dependencies=[]):
                                                     'schemaLocation': location
                                                    })
                                                 )
-    
+
     # get the datatypes and translate them
     datatypes = root.find("./mal:area/mal:dataTypes", ns)
 
@@ -61,11 +61,14 @@ def xml_to_xsd(xml_string, dependencies=[]):
         for n in make_other_nodes(node, area):
             output_root.append(n)
     return ET.ElementTree(output_root)
-    
+
 
 def make_other_nodes(node, area):
     name = node.get('name')
+    # Create the element node
     element_node = ET.Element('xs:element', {'name': name, 'type': f"{area}xml:{name}"})
+
+    # Create the list node
     """
     <xs:complexType name="OMM_SegmentList">
       <xs:extension base="malxml:Element">
@@ -76,24 +79,19 @@ def make_other_nodes(node, area):
     </xs:complexType>
     """
     list_node = ET.Element('xs:complexType', {'name': f"{name}List"})
-    listcontent_node = ET.Element('xs:complexContent')
-    listextension_node = ET.Element('xs:extension', {'base': "malxml:Element"})
-    listsequence_node = ET.Element('xs:sequence')
-    listitem_node = ET.Element('xs:element', {'name': "item",
-                                             'type': f"{area}xml:{name}",
-                                             'minOccurs':"0",
-                                             'maxOccurs':"unbounded",
-                                             'nillable':"false"})
-    listsequence_node.append(listitem_node)
-    listextension_node.append(listsequence_node)
-    listcontent_node.append(listextension_node)
-    list_node.append(listcontent_node)
+    listcontent_node = ET.SubElement(list_node, 'xs:complexContent')
+    listextension_node = ET.SubElement(listcontent_node, 'xs:extension', {'base': "malxml:Element"})
+    listsequence_node = ET.SubElement(listextension_node, 'xs:sequence')
+    listitem_node = ET.SubElement(listsequence_node, 'xs:element', {'name': "item",
+                                                                    'type': f"{area}xml:{name}",
+                                                                    'minOccurs':"0",
+                                                                    'maxOccurs':"unbounded",
+                                                                    'nillable':"false"})
+
+    # Create the element node of the list
     elementlist_node = ET.Element('xs:element', {'name': f"{name}List", 'type': f"{area}xml:{name}List"})
     return element_node, list_node, elementlist_node
-    
 
-    return 
-    
 def translate_enumeration(datatype, ns):
     pass
 
@@ -115,7 +113,7 @@ def translate_composite(datatype, ns):
         if type_list == "true":
             type_name += "List"
         f_type = f"{type_area}xml:{type_name}"
-    
+
         field_dict = {
             'name': f_name,
             'type': f_type
@@ -124,43 +122,39 @@ def translate_composite(datatype, ns):
             field_dict['nillable'] = "true"
         fields.append(field_dict)
 
-    # do the translation    
-    # create the nodes
+    # do the translation
+
     complexType = ET.Element("xs:complexType", {'name': name})
-    complexContent = ET.Element("xs:complexContent")
-    extension = ET.Element("xs:extension", {'base': parent})
-    sequence = ET.Element("xs:sequence")
-    # insert them into each other
-    complexType.append(complexContent)
-    complexContent.append(extension)
-    extension.append(sequence)
+    complexContent = ET.SubElement(complexType, "xs:complexContent")
+    extension = ET.SubElement(complexContent,"xs:extension", {'base': parent})
+    sequence = ET.SubElement(extension, "xs:sequence")
+
     for f in fields:
-        element = ET.Element("xs:element", f)
-        sequence.append(element)
+        element = ET.SubElement(sequence, "xs:element", f)
     return complexType
 
 if __name__ == '__main__':
     import argparse
-    
+
     parser = argparse.ArgumentParser(
                     prog='mal2xsd',
                     description='Translates a MAL XML definition to XSD schema, compliants with the XML encoding v2')
-    
+
     parser.add_argument('INPUT', help="MAL definition input file")
     parser.add_argument('-o', '--output', help="output filename")
     parser.add_argument('-d', '--dependencies', nargs='*', help="dependencies in the form 'namespace location'. For instance 'urn:ccsds:schema:mo:malxml:2:mal:3 mo-malxml-2-mal-3.xsd'")
     parser.add_argument('--pretty', action='store_true', help="if set, indent the output")
 
     args = parser.parse_args()
-    
+
     with open(args.INPUT) as f:
         xsd = xml_to_xsd(f.read(), dependencies = args.dependencies)
-    
+
     if args.pretty:
         ET.indent(xsd)
-    
+
     if args.output:
         xsd.write(args.output)
     else:
         print(ET.tostring(xsd.getroot()).decode('utf8'))
-        
+
