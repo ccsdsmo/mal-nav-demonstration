@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<mal:specification xmlns:mal="http://www.ccsds.org/schema/ServiceSchema-v003"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <mal:area name="NAV" number="1000" version="1">
+    <mal:dataTypes>
+      <mal:composite name="OMM" shortFormPart="1"
+        comment="The OMM is intended to allow replication of the data content of an existing TLE in a 
+CCSDS standard format, but the message can also accommodate other implementations of mean elements.">
+        <mal:extends>
+          <mal:type area="MAL" name="Composite" />
+        </mal:extends>
+        <mal:field name="header" canBeNull="false" comment="The OMM Header.">
+          <mal:type area="NAV" name="OMM_Header" />
+        </mal:field>
+        <mal:field name="body" canBeNull="false" comment="The OMM Body">
+          <mal:type list="true" area="NAV" name="OMM_Segment" />
+        </mal:field>
+      </mal:composite>
+      <mal:composite name="OMM_Header" shortFormPart="2" comment="The OMM Header">
+        <mal:extends>
+          <mal:type area="MAL" name="Composite" />
+        </mal:extends>
+        <mal:field name="CCSDS_OMM_VERS" canBeNull="false"
+          comment="Format version in the form of 'x.y', where 'y' is incremented for corrections and minor changes, and 'x' is incremented for major changes.">
+          <mal:type area="MAL" name="String" />
+        </mal:field>
+        <mal:field name="COMMENT" canBeNull="true" comment="Comments">
+          <mal:type area="MAL" name="String" />
+        </mal:field>
+        <mal:field name="CLASSIFICATION" canBeNull="true"
+          comment="User-defined free-text message classification/caveats of this OMM. It is recommended that selected values be pre coordinated between exchanging entities by mutual agreement.">
+          <mal:type area="MAL" name="String" />
+        </mal:field>
+        <mal:field name="CREATION_DATE" canBeNull="false" comment="File creation date/time in UTC">
+          <mal:type area="MAL" name="Time" />
+        </mal:field>
+        <mal:field name="ORIGINATOR" canBeNull="false"
+          comment="Creating agency or operator. Select from the accepted set of values indicated in annex B, subsection B1 from the 'Abbreviation' column (when present), or the 'Name' column when an Abbreviation column is not populated. If desired organization is not listed there, follow procedures to request that originator is added to SANA registry.">
+          <mal:type area="MAL" name="Identifier" />
+        </mal:field>
+        <mal:field name="MESSAGE_ID" canBeNull="true"
+          comment="ID that uniquely identifies a message from a given originator. The format and content of the message identifier value are at the discretion of the originator.">
+          <mal:type area="MAL" name="String" />
+        </mal:field>
+      </mal:composite>
+      <mal:composite name="OMM_Segment" shortFormPart="3" comment="The OMM segment">
+        <mal:extends>
+          <mal:type area="MAL" name="Composite" />
+        </mal:extends>
+        <mal:field name="metadata" canBeNull="false" comment="The OMM metadata.">
+          <mal:type area="NAV" name="OMM_Metadata" />
+        </mal:field>
+        <mal:field name="data" canBeNull="false" comment="The OMM data">
+          <mal:type area="NAV" name="OMM_Data" />
+        </mal:field>
+      </mal:composite>
+      <mal:composite name="OMM_Metadata" shortFormPart="4" comment="The OMM Metadata">
+        <mal:extends>
+          <mal:type area="MAL" name="Composite" />
+        </mal:extends>
+        <mal:field name="OBJECT_NAME" canBeNull="false"
+          comment="Spacecraft name for which mean element orbit state data is provided. While there is no CCSDS based restriction on the value for this keyword, it is recommended to use names from the UN Office of Outer Space Affairs designator index (reference [3], which include Object name and international designator of the participant). If OBJECT_NAME is not listed in reference [3] or the content is either unknown or cannot be disclosed, the value should be set to UNKNOWN.">
+          <mal:type area="MAL" name="Identifier" />
+        </mal:field>
+        <mal:field name="OBJECT_ID" canBeNull="false"
+          comment="Object identifier of the object for which mean element orbit state data is provided. While there is no CCSDS-based restriction on the value for this keyword, it is recommended to use the international spacecraft designator as published in the UN Office of Outer Space Affairs designator index (reference [3]). Recommended values have the format YYYY-NNNP[P], where: YYYY = Year of launch. NNN = Three-digit serial number of launch in year YYYY (with leading zeros). P[P] = At least one capital letter for the identification of the part brought into space by the launch. If the asset is not listed in reference [3], the UN Office of Outer Space Affairs designator index format is not used, or the content is either unknown or cannot be disclosed, the value should be set to UNKNOWN.">
+          <mal:type area="MAL" name="Identifier" />
+        </mal:field>
+        <mal:field name="CENTER_NAME" canBeNull="false"
+          comment="Origin of the OMM reference frame, which shall be a natural solar system body (planets, asteroids, comets, and natural satellites), including any planet barycenter or the solar system barycenter. Natural bodies shall be selected from the accepted set of values indicated in annex B, subsection B2">
+          <mal:type area="MAL" name="Identifier" />
+        </mal:field>
+        <mal:field name="REF_FRAME" canBeNull="false"
+          comment="Reference frame in which the Keplerian element data are given. Use of values other than those in 3.2.3.3 should be documented in an ICD.">
+          <mal:type area="MAL" name="Identifier" />
+        </mal:field>
+        <mal:field name="REF_FRAME_EPOCH" canBeNull="true"
+          comment="Epoch of reference frame, if not intrinsic to the definition of the reference frame.">
+          <mal:type area="MAL" name="Time" />
+        </mal:field>
+        <mal:field name="TIME_SYSTEM" canBeNull="false"
+          comment="Time system used for Keplerian elements and covariance data. Use of values other than those in 3.2.3.2 should be documented in an ICD.">
+          <mal:type area="MAL" name="Identifier" />
+        </mal:field>
+        <mal:field name="MEAN_ELEMENT_THEORY" canBeNull="false"
+          comment="Description of the Mean Element Theory. Indicates the proper method to propagate the state.">
+          <mal:type area="MAL" name="Identifier" />
+        </mal:field>
+      </mal:composite>
+      <mal:composite name="OMM_Data" shortFormPart="5" comment="The OMM data">
+        <mal:extends>
+          <mal:type area="MAL" name="Composite" />
+        </mal:extends>
+        <mal:field name="meanElements" canBeNull="true" comment="">
+          <mal:type area="NAV" name="OMM_Data_MeanElements" />
+        </mal:field>
+        <mal:field name="spacecraftParameters" canBeNull="true" comment="">
+          <mal:type area="NAV" name="OMM_Data_SpacecraftParameters" />
+        </mal:field>
+        <mal:field name="tleParameters" canBeNull="true" comment="">
+          <mal:type area="NAV" name="OMM_Data_TLEParameters" />
+        </mal:field>
+        <mal:field name="covarianceMatrix" canBeNull="true" comment="">
+          <mal:type area="NAV" name="OMM_Data_CovarianceMatrix" />
+        </mal:field>
+      </mal:composite>
+      <mal:composite name="OMM_Data_MeanElements" shortFormPart="6"
+        comment="The OMM Data Mean Elements">
+        <mal:extends>
+          <mal:type area="MAL" name="Composite" />
+        </mal:extends>
+        <mal:field name="COMMENT" canBeNull="true" comment="Comments">
+          <mal:type area="MAL" name="String" />
+        </mal:field>
+        <mal:field name="EPOCH" canBeNull="false" comment="Epoch of Mean Keplerian elements">
+          <mal:type area="MAL" name="Time" />
+        </mal:field>
+        <mal:field name="SEMI_MAJOR_AXIS" canBeNull="true"
+          comment="Semi-major axis in kilometers. One and only one of SEMI_MAJOR_AXIS (prefered) and MEAN_MOTION shall be set if MEAN_ELEMENT_THEORY = SGP/SGP4, the Keplerian">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="MEAN_MOTION" canBeNull="true"
+          comment="Mean motion in revolutions per day. One and only one of SEMI_MAJOR_AXIS and MEAN_MOTION shall be set if MEAN_ELEMENT_THEORY = SGP/SGP4, the Keplerian">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="ECCENTRICITY" canBeNull="false" comment="Eccentricity">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="INCLINATION" canBeNull="false" comment="Inclination (in deg)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="RA_OF_ASC_NODE" canBeNull="false"
+          comment="Right ascension of ascending node (in deg)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="ARG_OF_PERICENTER" canBeNull="false"
+          comment="Argument of pericenter (in deg)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="MEAN_ANOMALY" canBeNull="false" comment="Mean anomaly (in deg)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="GM" canBeNull="true"
+          comment="Gravitational Coefficient (Gravitational Constant × Central Mass) (in km**3/s**2)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+      </mal:composite>
+      <mal:composite name="OMM_Data_SpacecraftParameters" shortFormPart="7"
+        comment="The OMM Data Spacecraft Parameters">
+        <mal:extends>
+          <mal:type area="MAL" name="Composite" />
+        </mal:extends>
+        <mal:field name="COMMENT" canBeNull="true" comment="Comments">
+          <mal:type area="MAL" name="String" />
+        </mal:field>
+        <mal:field name="MASS" canBeNull="true" comment="Speccraft Mass (in kg)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="SOLAR_RAD_AREA" canBeNull="true"
+          comment="Solar radiation pressure area (Ar)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="SOLAR_RAD_COEFF" canBeNull="true"
+          comment="Solar radiation pressure coefficient (Cr)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="DRAG_AREA" canBeNull="true" comment="Drag Area (Ad)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="DRAG_COEFF" canBeNull="true" comment="Drag Coefficient (Cd)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+      </mal:composite>
+      <mal:composite name="OMM_Data_TLEParameters" shortFormPart="8" comment="The OMM TLE Parameters">
+        <mal:extends>
+          <mal:type area="MAL" name="Composite" />
+        </mal:extends>
+        <mal:field name="COMMENT" canBeNull="true" comment="Comments">
+          <mal:type area="MAL" name="String" />
+        </mal:field>
+        <mal:field name="EPHEMERIS_TYPE" canBeNull="true" comment="Default value = 0">
+          <mal:type area="MAL" name="Identifier" />
+        </mal:field>
+        <mal:field name="CLASSIFICATION_TYPE" canBeNull="true" comment="Default value = U">
+          <mal:type area="MAL" name="Identifier" />
+        </mal:field>
+        <mal:field name="NORAD_CAT_ID" canBeNull="true"
+          comment="NORAD Catalog Number ('Satellite Number') an integer of up to nine digits. This keyword is only required if MEAN_ELEMENT_THEORY=SGP/SGP4.">
+          <mal:type area="MAL" name="Integer" />
+        </mal:field>
+        <mal:field name="ELEMENT_SET_NO" canBeNull="true"
+          comment="Element set number for the satellite. Normally incremented sequentially but may be out of sync if it is generated from a backup source. Used to distinguish different TLEs data being exchanged (i.e., MEAN_ELEMENT_THEORY = SGP/SGP4).">
+          <mal:type area="MAL" name="Integer" />
+        </mal:field>
+        <mal:field name="REV_AT_EPOCH" canBeNull="true" comment="Revolution Number">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="BSTAR" canBeNull="true"
+          comment="Drag-like ballistic coefficient, required for SGP4 mean element models. Only one of BSTAR and BTERM shall be set">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="BTERM" canBeNull="true"
+          comment="Drag-like ballistic coefficient, required for SGP4-XP mean element models. Only one of BSTAR and BTERM shall be set">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="MEAN_MOTION_DOT" canBeNull="true"
+          comment="First Time Derivative of the Mean Motion (i.e., drag term, required when MEAN_ELEMENT_THEORY = SGP or PPT3)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="MEAN_MOTION_DDOT" canBeNull="true"
+          comment="Second Time Derivative of Mean Motion (i.e., drag term). (See 4.2.4.7 for important details). Only if the mean element model is SGP or PPT3">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="AGOM" canBeNull="true"
+          comment="Solar radiation pressure coefficient. Only if the mean element model is SGP4-XP">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+      </mal:composite>
+      <mal:composite name="OMM_Data_CovarianceMatrix" shortFormPart="9"
+        comment="The OMM Data Covariance Matrix">
+        <mal:extends>
+          <mal:type area="MAL" name="Composite" />
+        </mal:extends>
+        <mal:field name="COMMENT" canBeNull="true" comment="Comments">
+          <mal:type area="MAL" name="String" />
+        </mal:field>
+        <mal:field name="COV_REF_FRAME" canBeNull="true"
+          comment="Reference frame in which the covariance data are given. Select from the accepted set of values indicated in 3.2.4.11 or simply omit this keyword if it is the same as REF_FRAME from the metadata composite.">
+          <mal:type area="MAL" name="Identifier" />
+        </mal:field>
+        <mal:field name="CX_X" canBeNull="false" comment="Covariance matrix [1,1] (in km²)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CY_X" canBeNull="false" comment="Covariance matrix [2,1] (in km²)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+
+        <mal:field name="CY_Y" canBeNull="false" comment="Covariance matrix [2,2] (in km²)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CZ_X" canBeNull="false" comment="Covariance matrix [3,1] (in km²)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CZ_Y" canBeNull="false" comment="Covariance matrix [3,2] (in km²)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CZ_Z" canBeNull="false" comment="Covariance matrix [3,3] (in km²)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CX_DOT_X" canBeNull="false" comment="Covariance matrix [4,1] (in km²/s)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CX_DOT_Y" canBeNull="false" comment="Covariance matrix [4,2] (in km²/s)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CX_DOT_Z" canBeNull="false" comment="Covariance matrix [4,3] (in km²/s)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CX_DOT_X_DOT" canBeNull="false"
+          comment="Covariance matrix [4,4] (in km²/s²)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CY_DOT_X" canBeNull="false" comment="Covariance matrix [5,1] (in km²/s)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CY_DOT_Y" canBeNull="false" comment="Covariance matrix [5,2] (in km²/s)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CY_DOT_Z" canBeNull="false" comment="Covariance matrix [5,3] (in km²/s)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CY_DOT_X_DOT" canBeNull="false"
+          comment="Covariance matrix [5,4] (in km²/s²)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CY_DOT_Y_DOT" canBeNull="false"
+          comment="Covariance matrix [5,5] (in km²/s²)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CZ_DOT_X" canBeNull="false" comment="Covariance matrix [6,1] (in km²/s)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CZ_DOT_Y" canBeNull="false" comment="Covariance matrix [6,2] (in km²/s)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CZ_DOT_Z" canBeNull="false" comment="Covariance matrix [6,3] (in km²/s)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CZ_DOT_X_DOT" canBeNull="false"
+          comment="Covariance matrix [6,4] (in km²/s²)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CZ_DOT_Y_DOT" canBeNull="false"
+          comment="Covariance matrix [6,5] (in km²/s²)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+        <mal:field name="CZ_DOT_Z_DOT" canBeNull="false"
+          comment="Covariance matrix [6,6] (in km²/s²)">
+          <mal:type area="MAL" name="Double" />
+        </mal:field>
+      </mal:composite>
+    </mal:dataTypes>
+    <mal:errors>
+    </mal:errors>
+  </mal:area>
+</mal:specification>

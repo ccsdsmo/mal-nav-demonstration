@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<malxml:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  
+      xmlns:malxml="urn:ccsds:schema:mo:malxml:2:mal:3"
+      xmlns:navxml="urn:ccsds:schema:mo:malxml:2:nav:1"
+      xsi:schemaLocation="urn:ccsds:schema:mo:malxml:2:nav:1 ../xsd/mo-malxml-2-nav-1.xsd">
+  <navxml:OMM>
+    <navxml:header> 
+      <navxml:CCSDS_OMM_VERS><malxml:String>3.0</malxml:String></navxml:CCSDS_OMM_VERS>
+      <navxml:COMMENT><malxml:String>THIS IS AN XML VERSION OF THE OMM</malxml:String></navxml:COMMENT> 
+      <navxml:CLASSIFICATION><malxml:String>CUI</malxml:String></navxml:CLASSIFICATION> 
+      <navxml:CREATION_DATE><malxml:Time>2020-06-01T16:00:00</malxml:Time></navxml:CREATION_DATE> 
+      <navxml:ORIGINATOR><malxml:Identifier>NOAA</malxml:Identifier></navxml:ORIGINATOR> 
+      <navxml:MESSAGE_ID><malxml:String>OMM 202013719185</malxml:String></navxml:MESSAGE_ID> 
+    </navxml:header> 
+  
+    <navxml:body> 
+      <navxml:item>
+        <navxml:metadata> 
+          <navxml:OBJECT_NAME><malxml:Identifier>GOES-9</malxml:Identifier></navxml:OBJECT_NAME> 
+          <navxml:OBJECT_ID><malxml:Identifier>1995-025A</malxml:Identifier></navxml:OBJECT_ID> 
+          <navxml:CENTER_NAME><malxml:Identifier>EARTH</malxml:Identifier></navxml:CENTER_NAME> 
+          <navxml:REF_FRAME><malxml:Identifier>TEME</malxml:Identifier></navxml:REF_FRAME> 
+          <navxml:REF_FRAME_EPOCH xsi:nil="true" />
+          <navxml:TIME_SYSTEM><malxml:Identifier>UTC</malxml:Identifier></navxml:TIME_SYSTEM> 
+          <navxml:MEAN_ELEMENT_THEORY><malxml:Identifier>SGP4</malxml:Identifier></navxml:MEAN_ELEMENT_THEORY> 
+        </navxml:metadata> 
+  
+        <navxml:data> 
+          <navxml:meanElements>
+            <navxml:COMMENT xsi:nil="true" />
+            <navxml:EPOCH><malxml:Time>2020-06-04T10:34:41.4264</malxml:Time></navxml:EPOCH>
+            <navxml:SEMI_MAJOR_AXIS xsi:nil="true" />
+            <navxml:MEAN_MOTION><malxml:Double>1.00273272</malxml:Double></navxml:MEAN_MOTION> 
+            <navxml:ECCENTRICITY><malxml:Double>0.0005013</malxml:Double></navxml:ECCENTRICITY> 
+            <navxml:INCLINATION><malxml:Double>3.0539</malxml:Double></navxml:INCLINATION> 
+            <navxml:RA_OF_ASC_NODE><malxml:Double>81.7939</malxml:Double></navxml:RA_OF_ASC_NODE> 
+            <navxml:ARG_OF_PERICENTER><malxml:Double>249.2363</malxml:Double></navxml:ARG_OF_PERICENTER> 
+            <navxml:MEAN_ANOMALY><malxml:Double>150.1602</malxml:Double></navxml:MEAN_ANOMALY> 
+            <navxml:GM><malxml:Double>398600.8</malxml:Double></navxml:GM> 
+          </navxml:meanElements>
+          <navxml:spacecraftParameters xsi:nil="true" />        
+          <navxml:tleParameters>
+            <navxml:COMMENT xsi:nil="true" />
+            <navxml:EPHEMERIS_TYPE xsi:nil="true" />
+            <navxml:CLASSIFICATION_TYPE xsi:nil="true" />
+            <navxml:NORAD_CAT_ID><malxml:Integer>23581</malxml:Integer></navxml:NORAD_CAT_ID> 
+            <navxml:ELEMENT_SET_NO><malxml:Integer>0925</malxml:Integer></navxml:ELEMENT_SET_NO> 
+            <navxml:REV_AT_EPOCH><malxml:Double>4316</malxml:Double></navxml:REV_AT_EPOCH> 
+            <navxml:BSTAR><malxml:Double>0.0001</malxml:Double></navxml:BSTAR>
+            <navxml:BTERM xsi:nil="true" />
+            <navxml:MEAN_MOTION_DOT><malxml:Double>-0.00000113</malxml:Double></navxml:MEAN_MOTION_DOT> 
+            <navxml:MEAN_MOTION_DDOT><malxml:Double>0.0</malxml:Double></navxml:MEAN_MOTION_DDOT>
+            <navxml:AGOM xsi:nil="true" />
+          </navxml:tleParameters> 
+          <navxml:covarianceMatrix>
+            <navxml:COMMENT xsi:nil="true" />
+            <navxml:COV_REF_FRAME><malxml:Identifier>TEME</malxml:Identifier></navxml:COV_REF_FRAME> 
+            <navxml:CX_X><malxml:Double>3.331349476038534e-04</malxml:Double></navxml:CX_X> 
+            <navxml:CY_X><malxml:Double>4.618927349220216e-04</malxml:Double></navxml:CY_X> 
+            <navxml:CY_Y><malxml:Double>6.782421679971363e-04</malxml:Double></navxml:CY_Y> 
+            <navxml:CZ_X><malxml:Double>-3.070007847730449e-04</malxml:Double></navxml:CZ_X> 
+            <navxml:CZ_Y><malxml:Double>-4.221234189514228e-04</malxml:Double></navxml:CZ_Y> 
+            <navxml:CZ_Z><malxml:Double>3.231931992380369e-04</malxml:Double></navxml:CZ_Z> 
+            <navxml:CX_DOT_X><malxml:Double>-3.349365033922630e-07</malxml:Double></navxml:CX_DOT_X> 
+            <navxml:CX_DOT_Y><malxml:Double>-4.686084221046758e-07</malxml:Double></navxml:CX_DOT_Y> 
+            <navxml:CX_DOT_Z><malxml:Double>2.484949578400095e-07</malxml:Double></navxml:CX_DOT_Z> 
+            <navxml:CX_DOT_X_DOT><malxml:Double>4.296022805587290e-10</malxml:Double></navxml:CX_DOT_X_DOT> 
+            <navxml:CY_DOT_X><malxml:Double>-2.211832501084875e-07</malxml:Double></navxml:CY_DOT_X> 
+            <navxml:CY_DOT_Y><malxml:Double>-2.864186892102733e-07</malxml:Double></navxml:CY_DOT_Y> 
+            <navxml:CY_DOT_Z><malxml:Double>1.798098699846038e-07</malxml:Double></navxml:CY_DOT_Z> 
+            <navxml:CY_DOT_X_DOT><malxml:Double>2.608899201686016e-10</malxml:Double></navxml:CY_DOT_X_DOT> 
+            <navxml:CY_DOT_Y_DOT><malxml:Double>1.767514756338532e-10</malxml:Double></navxml:CY_DOT_Y_DOT> 
+            <navxml:CZ_DOT_X><malxml:Double>-3.041346050686871e-07</malxml:Double></navxml:CZ_DOT_X> 
+            <navxml:CZ_DOT_Y><malxml:Double>-4.989496988610662e-07</malxml:Double></navxml:CZ_DOT_Y> 
+            <navxml:CZ_DOT_Z><malxml:Double>3.540310904497689e-07</malxml:Double></navxml:CZ_DOT_Z> 
+            <navxml:CZ_DOT_X_DOT><malxml:Double>1.869263192954590e-10</malxml:Double></navxml:CZ_DOT_X_DOT> 
+            <navxml:CZ_DOT_Y_DOT><malxml:Double>1.008862586240695e-10</malxml:Double></navxml:CZ_DOT_Y_DOT> 
+            <navxml:CZ_DOT_Z_DOT><malxml:Double>6.224444338635500e-10</malxml:Double></navxml:CZ_DOT_Z_DOT> 
+          </navxml:covarianceMatrix> 
+        </navxml:data> 
+      </navxml:item> 
+    </navxml:body> 
+  </navxml:OMM>
+</malxml:Body>

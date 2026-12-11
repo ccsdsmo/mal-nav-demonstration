@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:malxml="urn:ccsds:schema:mo:malxml:2:mal:3" targetNamespace="urn:ccsds:schema:mo:malxml:2:mal:3" elementFormDefault="qualified">
+  
+  <xs:element name="Body" type="malxml:BodyType" />
+  <xs:complexType name="BodyType">
+    <xs:sequence>
+      <xs:any processContents="strict" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Element" abstract="true"/>
+  <xs:complexType name="Attribute" abstract="true">
+    <xs:complexContent>
+      <xs:extension base="malxml:Element"/>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="Composite" abstract="true">
+    <xs:complexContent>
+      <xs:extension base="malxml:Element">
+        <xs:sequence/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="Blob">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="Blob" type="xs:base64Binary"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="BlobList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:Blob" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Boolean">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="Boolean" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="BooleanList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:Boolean" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Duration">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="Duration" type="xs:duration"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="DurationList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:Duration" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Float">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="Float" type="xs:float"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="FloatList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:Float" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Double">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="Double" type="xs:double"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="DoubleList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:Double" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Identifier">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="Identifier" type="xs:string"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="IdentifierList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:Identifier" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Octet">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="Octet" type="xs:byte"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="OctetList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:Octet" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="UOctet">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="UOctet" type="xs:unsignedByte"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="UOctetList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:UOctet" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Short">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="Short" type="xs:short"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="ShortList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:Short" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="UShort">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="UShort" type="xs:unsignedShort"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="UShortList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:UShort" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Integer">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="Integer" type="xs:int"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="IntegerList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:Integer" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="UInteger">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="UInteger" type="xs:unsignedInt"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="UIntegerList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:UInteger" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Long">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="Long" type="xs:long"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="LongList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:Long" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ULong">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="ULong" type="xs:unsignedLong"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="ULongList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:ULong" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="String">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="String" type="xs:string"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="StringList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:String" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Time">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="Time" type="xs:dateTime"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="TimeList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:Time" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="FineTime">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="FineTime" type="xs:dateTime"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="FineTimeList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:FineTime" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="URI">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="URI" type="xs:anyURI"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="URIList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:URI" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ObjectRef">
+    <xs:complexContent>
+      <xs:extension base="malxml:Attribute">
+        <xs:sequence>
+          <xs:element name="area" type="xs:string"/>
+          <xs:element name="areaVersion" type="xs:unsignedInt"/>
+          <xs:element name="type" type="xs:string"/>
+          <xs:element name="domain" type="malxml:IdentifierList"/>
+          <xs:element name="key" type="malxml:Identifier"/>
+          <xs:element name="objectVersion" type="xs:unsignedInt"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="ObjectRefList">
+    <xs:sequence>
+      <xs:element name="item" type="malxml:ObjectRef" minOccurs="0" maxOccurs="unbounded" nillable="false"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
