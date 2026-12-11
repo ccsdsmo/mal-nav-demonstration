@@ -24,3 +24,22 @@ The goal here is to represent a OMM data message in MAL and show how schema coul
 <img width="1828" height="840" alt="image" src="https://github.com/user-attachments/assets/0c99ce82-76ef-4b34-b0ec-c929fd92c6d9" />
 <img width="1801" height="978" alt="image" src="https://github.com/user-attachments/assets/2a5f39c4-630a-402b-b6b3-cce65700680d" />
 
+## mal2xsd.py manual
+
+```
+usage: mal2xsd [-h] [-o OUTPUT] [-d [DEPENDENCIES ...]] [--pretty] INPUT
+
+Translates a MAL XML definition to XSD schema, compliants with the XML encoding v2
+
+positional arguments:
+  INPUT                 MAL definition input file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTPUT, --output OUTPUT
+                        output filename
+  -d [DEPENDENCIES ...], --dependencies [DEPENDENCIES ...]
+                        dependencies in the form 'namespace location'. For instance 'urn:ccsds:schema:mo:malxml:2:mal:3 mo-
+                        malxml-2-mal-3.xsd'
+  --pretty              if set, indent the output
+```
